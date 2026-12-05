@@ -1929,6 +1929,16 @@ cho loại thiết bị đó (chưa có datasheet cụ thể của mã hàng s�
 Tổng dòng tải ổn định = 1,0 + 0,6 + 0,35 + 0,18 + 0,15 + 0,80 = 3,08 A
 ```
 
+> ⚠ **CẢNH BÁO** — Bảng trên **chưa tính cuộn hút contactor** (ví dụ -K3 ở Chương 16) — một thiết
+> kế thật phải cộng vào nhánh cấp cuộn đó. Cuộn DC của contactor không nhỏ như rơ-le trung gian:
+> datasheet của một dòng contactor 9 A phổ biến ghi cuộn 24 VDC tiêu thụ **5,4 W** cả lúc hút lẫn
+> lúc giữ, tức ≈ 0,225 A (P/U = 5,4/24); cùng hãng có phiên bản cuộn "tiêu thụ thấp" khoảng 2,4 W
+> (≈ 0,1 A). Dùng đúng số của mã contactor sẽ mua, không dùng số này thay datasheet. Với AOI-01,
+> thêm một cuộn cỡ này làm tổng tăng lên khoảng 3,3 A; 3,3 × 1,25 ≈ 4,1 A vẫn nằm trong bộ nguồn
+> 5A nên **kết luận chọn cỡ không đổi**. Bảng kiểm tra chọn lọc ở mục 11.8 giữ số liệu 3,08 A làm
+> ví dụ; nếu cộng thêm cuộn, kết luận định tính cũng không đổi (nhánh nào "không đủ" vẫn không đủ,
+> Nhánh 4 sát ngưỡng hơn một chút).
+
 > 📐 **CÔNG THỨC** — Chọn cỡ bộ nguồn có biên độ dự trữ
 >
 > ```
@@ -4868,9 +4878,16 @@ phải kiểm khớp khi sửa tín hiệu — cũng thuộc phạm vi đối ch
 
 | Cable No. | Loại cáp | Chiều dài (m) | Từ | Đến | Đầu nối/ống lồng |
 |---|---|---|---|---|---|
-| CBL-001 | 4G1,5 mm² (3 pha + PE) | 3,0 | -Q2 (tủ chính) | -M1 (băng tải vào) | PG16 |
-| CBL-002 | Cáp tín hiệu 8 lõi, shield | 5,5 | -X2 (tủ chính) | -X1 (hộp nối hiện trường, Hình 21.2) | PG13,5 |
+| CBL-001 | 4G1,5 mm² (3 pha + PE) | 3,0 | -Q2 (tủ chính) | -M1 (băng tải vào) | PG16 (ví dụ — xem lưu ý dưới bảng) |
+| CBL-002 | Cáp tín hiệu 8 lõi, shield | 5,5 | -X2 (tủ chính) | -X1 (hộp nối hiện trường, Hình 21.2) | PG13,5 (ví dụ — xem lưu ý dưới bảng) |
 | CBL-003 | Ethernet Cat5e shielded | 2,0 | -A4 (switch) | =A1-U1 (driver servo X) | RJ45 |
+
+**Cỡ ống luồn/gland là ví dụ, không chọn theo ren.** Ký hiệu ren (PG16, PG13,5…) chỉ nói kích
+thước **ren lắp vào vỏ**, không nói cáp nào luồn được: dải đường kính cáp mà gland kẹp được **khác
+nhau theo từng model và từng hãng** — danh mục các hãng cho thấy gland ren PG16 có dải kẹp như 7–10 mm,
+8–15 mm hay 13–16 mm tuỳ loại. Vì vậy cách làm đúng là: lấy **đường kính ngoài thật của cáp** (từ
+datasheet cáp), chọn gland có dải kẹp **chứa** giá trị đó, rồi kiểm lỗ khoét trên vỏ theo datasheet
+gland. Cột "Đầu nối" của bảng này chỉ nên chốt khi đã có cả hai datasheet.
 
 **Vì sao cần cột "chiều dài" chính xác, không chỉ ước lượng:** chiều dài cáp thật ảnh hưởng trực
 tiếp tới kết quả tính sụt áp đã học ở Chương 8 (mục 8.3) — bảng này không chỉ để đặt hàng đúng độ

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Sổ tay Thiết kế Bản vẽ Điện — v1.0.0.261010</title>
+<title>Sổ tay Thiết kế Bản vẽ Điện — v1.0.0.261206</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; }
@@ -369,6 +369,7 @@
   <li style="padding-left:16px;font-size:13px"><a href="#105-đin-tr-x-braking-resistor-khi-nào-cn-cách-ưc-tính-sơ-b">10.5. Điện trở xả (braking resistor) — khi nào cần, cách ước tính sơ bộ</a></li>
   <li style="padding-left:16px;font-size:13px"><a href="#106-ngun-điu-khin-riêng-ca-driver-vì-sao-tách-bit-khi-mch-đng-lc">10.6. Nguồn điều khiển riêng của driver — vì sao tách biệt khỏi mạch động lực</a></li>
   <li style="padding-left:16px;font-size:13px"><a href="#107-cm-bin-gii-hn-hành-trình-overtravel-cm-bin-gc-home-không-phi-vic-driver-t-lo-ht">10.7. Cảm biến giới hạn hành trình (overtravel) & cảm biến gốc (home) — không phải việc driver tự lo hết</a></li>
+  <li style="padding-left:16px;font-size:13px"><a href="#108-phanh-gi-trc-holding-brake-mt-mch-nh-nhưng-phi-có-trên-bn-v">10.8. Phanh giữ trục (holding brake) — một mạch nhỏ nhưng phải có trên bản vẽ</a></li>
   <li><a href="#chương-11-tính-chn-bin-áp-b-ngun-24-vdc">Chương 11 — Tính chọn biến áp & bộ nguồn 24 VDC</a></li>
   <li style="padding-left:16px;font-size:13px"><a href="#111-bin-áp-cách-ly-hay-b-ngun-switching-khác-nhau-đâu-chn-khi-nào">11.1. Biến áp cách ly hay bộ nguồn switching — khác nhau ở đâu, chọn khi nào</a></li>
   <li style="padding-left:16px;font-size:13px"><a href="#112-tính-tng-dòng-ti-24vdc-theo-đúng-4-nhánh-không-gp-chung">11.2. Tính tổng dòng tải 24VDC — theo đúng 4 nhánh, không gộp chung</a></li>
@@ -606,7 +607,7 @@ chuẩn — không phải đoán mò hay chép lại bản vẽ cũ mà không h
 </thead>
 <tbody><tr>
 <td><strong>Phiên bản</strong></td>
-<td>v1.0.0.261010</td>
+<td>v1.0.0.261206</td>
 </tr>
 <tr>
 <td><strong>Tác giả</strong></td>
@@ -642,7 +643,7 @@ Phần IV Quy ước bản vẽ chi tiết · Phần V BOM, tài liệu &amp; ph
 </tr>
 <tr>
 <td><strong>Phiên bản</strong></td>
-<td>v1.0.0.261010</td>
+<td>v1.0.0.261206</td>
 </tr>
 <tr>
 <td><strong>Lần xuất bản</strong></td>
@@ -1117,6 +1118,15 @@ kỳ trang nào khác — mạch an toàn luôn cần một trang riêng, dễ t
 ví dụ máy có 2 tủ điện thì có 2 bộ E-900 (một cho mỗi tủ), đánh thêm hậu tố phân biệt (ví dụ
 E-900-1, E-900-2). Trang E-200 (tổng quan hệ thống) vẫn chỉ có một bản duy nhất, thể hiện
 quan hệ giữa các tủ/trạm với nhau.</p>
+<p><strong>Biến thể: chia bộ bản vẽ theo module chức năng thay vì theo loại trang.</strong> Danh mục 21 trang ở
+mục 3.2 nhóm theo <em>loại nội dung</em> (nguồn, động lực, I/O, an toàn…). Với máy gồm nhiều module độc
+lập (ví dụ một dây chuyền có nhiều trạm, mỗi trạm có bộ trục, cảm biến, van riêng), thực tế cũng
+hay gặp cách nhóm theo <em>module</em>: mỗi module có một cụm trang liền nhau (bảng I/O của module, sơ
+đồ đấu dây trục, sơ đồ cảm biến/van), còn nguồn, an toàn và truyền thông vẫn tách thành cụm riêng
+dùng chung. Ưu điểm: người bảo trì một trạm chỉ cần đúng một cụm trang; nhược điểm: một mạch
+xuyên suốt (như chuỗi an toàn) bị chia ra nhiều cụm nên khó thấy toàn cảnh. Dù chọn cách nào,
+giữ nguyên các nguyên tắc ở mục 3.3: mạch an toàn có trang riêng, và danh mục trang (E-002) phải
+phản ánh đúng cách nhóm đã chọn.</p>
 <h2 id="34-kh-giy-và-khung-tên">3.4. Khổ giấy và khung tên</h2>
 <ul>
 <li>Khổ giấy khuyến nghị: <strong>A3</strong> cho sơ đồ nguyên lý và bố trí (đủ chỗ vẽ chi tiết, dễ đọc khi
@@ -1125,6 +1135,17 @@ in), <strong>A4</strong> cho các trang bảng biểu (Terminal List, I/O List, 
 revision, ngày phát hành, người thiết kế/kiểm tra/phê duyệt, tên dự án. Đây là thông tin
 bắt buộc để một trang bản vẽ &quot;tự đứng&quot; được — thất lạc khỏi bộ vẫn biết nó thuộc dự án nào,
 phiên bản nào.</li>
+<li>Nên có thêm ô <strong>&quot;trang x / tổng N&quot;</strong> và ô ghi <strong>số trang trước / trang sau</strong> (hoặc mã trang
+trước/sau nếu bạn đánh mã E-xxx). Lợi ích rất thực tế: cầm một tập in, thiếu hoặc lẫn một tờ
+là thấy ngay (&quot;trang 37 / 110&quot; mà tập chỉ có 109 tờ), và lần theo mạch qua nhiều trang không
+cần lật mục lục. Phần mềm CAD điện chuyên dụng thường điền hai ô này tự động từ cấu trúc dự án
+— hãy dùng chức năng đó thay vì gõ tay (gõ tay sẽ lệch ngay khi chèn/xoá một trang).</li>
+<li>Nếu bộ bản vẽ có <strong>mục lục tự sinh</strong> (trang E-002 hoặc báo cáo mục lục của CAD), nhớ rằng
+nhiều CAD <strong>chỉ cập nhật mục lục khi bạn chạy lệnh cập nhật báo cáo</strong> (hoặc bật tuỳ chọn tự
+cập nhật), không cập nhật liên tục. Thực tế đã gặp: mục lục sinh trước, sau đó chèn thêm một
+trang — từ trang đó trở đi, <strong>mô tả trong mục lục lệch một trang</strong> so với nội dung thật, dù
+mọi trang đều đã đúng. Vì vậy cập nhật lại mục lục là một bước bắt buộc <strong>ngay trước khi xuất
+PDF phát hành</strong> (Chương 28, mục 28.6; Chương 30, mục 30.2).</li>
 </ul>
 <h2 id="35-ni-dung-bng-tên-nameplate-gn-trên-máy-khác-khung-tên-trên-bn-v">3.5. Nội dung bảng tên (nameplate) gắn trên máy — khác khung tên trên bản vẽ</h2>
 <p>Đừng nhầm hai thứ: <strong>khung tên</strong> (mục 3.4) nằm trên <strong>giấy</strong> — nhận diện tờ bản vẽ. <strong>Bảng tên
@@ -2740,6 +2761,31 @@ cơ khí vẫn hoạt động bất kể vị trí điện tử có đúng hay k
 <p>Xem thêm Phụ lục K — bảng tổng hợp nhanh cảm biến/tín hiệu đi kèm cho từng nhóm cơ cấu chấp
 hành thường gặp (xy lanh khí nén, động cơ AC, servo quay, servo tuyến tính, nhóm an toàn), dùng
 khi lập load list I/O ban đầu để không bỏ sót tín hiệu phản hồi.</p>
+<h2 id="108-phanh-gi-trc-holding-brake-mt-mch-nh-nhưng-phi-có-trên-bn-v">10.8. Phanh giữ trục (holding brake) — một mạch nhỏ nhưng phải có trên bản vẽ</h2>
+<p>Trục chịu tải theo phương thẳng đứng (ví dụ trục Z nâng đầu công tác) thường dùng động cơ servo
+<strong>có phanh giữ</strong>: nếu không có phanh, khi mất điện hoặc driver tắt thì tải tự rơi xuống. Phanh
+loại này là phanh <strong>lò xo, nhả bằng điện</strong>: lò xo luôn ép giữ trục, cuộn phanh <strong>có điện thì
+nhả</strong>, mất điện thì phanh <strong>tự hãm</strong> — hỏng nguồn phanh thì trục vẫn được giữ (thiết kế an toàn
+khi mất nguồn). Phanh này chỉ <strong>giữ trục đã dừng</strong>; hãng động cơ nêu rõ nó không phải phanh vận
+hành hay phanh an toàn, nên không dùng để hãm tải đang chuyển động và không thay cho chức năng
+an toàn (Chương 14).</p>
+<p>Khi vẽ trục có phanh, bản vẽ cần thể hiện đủ các điểm sau (đối chiếu datasheet đúng động cơ,
+vì mỗi hãng khác nhau):</p>
+<ul>
+<li><strong>Nguồn phanh 24 VDC riêng, không dùng chung với nguồn I/O</strong> — hãng servo khuyến cáo tách
+nguồn phanh khỏi nguồn tín hiệu I/O, vì dùng chung có thể làm tín hiệu I/O hoạt động sai.
+Cộng dòng phanh (lấy từ datasheet động cơ) vào đúng nhánh 24 V khi lập bảng tải (Chương 11).</li>
+<li><strong>Dung sai điện áp tại đầu phanh:</strong> các hãng ghi dung sai khác nhau (ví dụ 24 VDC ±10 % ở dòng
+này, 0 tới −10 % ở dòng khác), nên điện áp thực tại cọc phanh — sau sụt áp trên cáp
+(Chương 8) — phải nằm trong dải của <strong>chính dòng động cơ đang dùng</strong>, không áp con số của
+hãng này cho hãng khác.</li>
+<li><strong>Rơ-le điều khiển phanh kèm diode xả (hoặc varistor) đặt gần đầu phanh</strong> — cuộn phanh là tải
+cảm, ngắt dòng sinh xung áp có thể làm hỏng tiếp điểm rơ-le và gây nhiễu; cách chọn diode xả/
+varistor cho tải DC xem Chương 13. Hãng thường chỉ khuyến nghị loại linh kiện chứ không cấp
+kèm; chọn theo catalogue của hãng.</li>
+<li><strong>Thêm lõi phanh vào cáp</strong> (hoặc một cáp phanh riêng) và đưa vào cả Cable List (Chương 27)
+lẫn bảng cấu hình trục.</li>
+</ul>
 <hr>
 <p>Sang Chương 11, sách tính công suất và chọn cỡ <strong>bộ nguồn 24 VDC</strong> — con số tổng dòng tải của
 toàn bộ 4 nhánh (bao gồm cả nguồn điều khiển driver vừa nói ở mục 10.6) sẽ quyết định cỡ bộ
@@ -5161,6 +5207,18 @@ hiệu quan trọng cho chất lượng đo/an toàn.</p>
 E-903) nằm ở Chương 27, tổng hợp toàn bộ điểm I/O từ mọi trang DI/DO/AI/AO, không chỉ trang
 này.</p>
 </blockquote>
+<p><strong>Điểm I/O dự phòng — vẫn phải có dòng trong bảng.</strong> Module I/O có số kênh cố định (ví dụ 16 hoặc
+32 điểm), nên gần như luôn còn kênh chưa dùng. Đừng bỏ trống các dòng đó hay nhảy cóc địa chỉ:
+ghi rõ từng dòng với địa chỉ thật, tag dạng &quot;dự phòng&quot; (ví dụ <code>DI_DuPhong_07</code>) và để trống cột
+thiết bị. Lý do: khi người rà soát thấy địa chỉ I0.5 và I0.7 mà thiếu I0.6, họ không thể phân biệt
+&quot;kênh chưa dùng&quot; với &quot;quên ghi một tín hiệu&quot; — và đây chính là kiểu thiếu sót mà nguyên tắc khớp
+100% ở mục 19.2 phải bắt được. Ngoài ra, các dòng dự phòng giúp tính nhanh còn bao nhiêu kênh để
+mở rộng sau này.</p>
+<blockquote>
+<p>💡 <strong>MẸO</strong> — Với điểm DO điều khiển qua rơ-le trung gian (mục 19.6), thêm một <strong>cột &quot;tag rơ-le&quot;</strong>
+vào bảng I/O (ví dụ <code>-K2</code>). Người sửa chữa nhìn một dòng là biết ngõ ra đó đi qua rơ-le nào,
+khỏi phải lật sang trang sơ đồ nguồn để tìm.</p>
+</blockquote>
 <h2 id="196-bin-th-thưng-gp">19.6. Biến thể thường gặp</h2>
 <ul>
 <li><strong>Cảm biến loại NPN thay vì PNP:</strong> đấu ngược cực tính so với Hình 19.1 (0V chung đổi thành
@@ -6244,6 +6302,14 @@ chính hãng thiết bị (hoặc bảng chuẩn UL 508A khi hãng không công 
 buộc phải đánh dấu được</strong>, không chỉ là khuyến nghị thực hành tốt — đây là một phần nội dung
 nghiệm thu (Chương 29).</p>
 </blockquote>
+<p><strong>Ghi tiết diện và màu ngay trên dây (kiểu trình bày tuỳ chọn).</strong> Ngoài số hiệu dây, nhiều bộ
+bản vẽ ghi thêm <strong>tiết diện (mm²) và màu</strong> cạnh mỗi số hiệu dây (ví dụ &quot;N5 · 4,0 · xanh nhạt&quot;).
+Lợi ích: người đọc thấy ngay tiết diện giảm dần theo từng nhánh phía sau thiết bị bảo vệ và phát
+hiện được dây quá nhỏ so với CB/cầu chì đứng trước nó (nguyên tắc In ≤ Iz, Chương 8, mục 8.1); người đi dây
+không phải tra bảng khi thi công. Cái giá: bản vẽ dày chữ hơn, và cùng một thông tin nằm ở hai
+nơi (nhãn dây và bảng dây/BOM) nên <strong>phải cùng một nguồn dữ liệu</strong> — dùng CAD điện sinh nhãn từ
+thuộc tính dây thay vì gõ tay, nếu không hai nơi sẽ lệch nhau. Đây là lựa chọn trình bày, không
+phải yêu cầu của tiêu chuẩn; nếu chọn, hãy chốt ngay ở trang E-100 và áp dụng cho mọi trang.</p>
 <h2 id="244-khi-nào-đ-phn-mm-cad-đin-t-đánh-s">24.4. Khi nào để phần mềm CAD điện tự đánh số</h2>
 <p>Nếu dùng phần mềm CAD điện chuyên dụng (đã nêu ở Chương 4, mục 4.2), phần lớn có tính năng <strong>tự
 động sinh số hiệu dây</strong> ngay khi bạn vẽ kết nối — theo thuật toán riêng của phần mềm (thường
@@ -6834,6 +6900,13 @@ DI/DO/AI/AO (Chương 19) mà gộp lại để lập trình viên PLC có một
 <p><strong>Nguyên tắc bắt buộc:</strong> bảng này phải khớp <strong>100%</strong> với cả sơ đồ (Chương 19) và chương trình
 PLC thật — đúng nguyên tắc &quot;khớp giữa 3 nơi&quot; đã học ở Chương 19, mục 19.2, giờ áp dụng ở cấp độ
 toàn máy thay vì từng trang riêng lẻ.</p>
+<p><strong>Bảng song ngữ khi máy xuất khẩu hoặc có đội bảo trì nói ngôn ngữ khác:</strong> nếu người đóng máy và
+người vận hành/bảo trì không dùng chung ngôn ngữ, thêm <strong>một cột mô tả cho mỗi ngôn ngữ</strong> cạnh
+cột &quot;Mô tả&quot; (ví dụ thêm cột tiếng Anh hoặc tiếng của nước lắp đặt). Giữ nguyên <strong>tag và địa chỉ</strong>
+không dịch — chỉ dịch phần mô tả — để cả hai bên cùng tra một tag. Phần mềm CAD điện chuyên dụng
+thường hỗ trợ nhập văn bản chức năng nhiều ngôn ngữ cho cùng một thiết bị, nên bảng song ngữ sinh
+tự động từ sơ đồ mà không phải sửa tay hai lần. Lưu ý chi phí: mỗi cột ngôn ngữ thêm là một thứ
+phải kiểm khớp khi sửa tín hiệu — cũng thuộc phạm vi đối chiếu 100% ở mục 27.5.</p>
 <h2 id="274-danh-mc-cáp-cable-list-e-904">27.4. Danh mục cáp (Cable List — E-904)</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -6875,6 +6948,15 @@ toàn máy thay vì từng trang riêng lẻ.</p>
 tiếp tới kết quả tính sụt áp đã học ở Chương 8 (mục 8.3) — bảng này không chỉ để đặt hàng đúng độ
 dài cáp cần mua, mà còn là <strong>số liệu đầu vào</strong> cho việc kiểm tra lại sụt áp sau khi có bố trí máy
 thật (Chương 21), khác với ước lượng sơ bộ lúc tính toán ban đầu.</p>
+<blockquote>
+<p>💡 <strong>MẸO</strong> — Với máy có nhiều trục servo/bước, nên có thêm một <strong>bảng cấu hình trục</strong> (một dòng
+mỗi trục) gom về một chỗ những thông tin vốn nằm rải rác ở BOM và Cable List: <strong>tag trục, tên
+trục (theo chức năng), hãng, công suất động cơ, model động cơ, model driver, bước vít/tỷ số
+truyền, model cáp động lực, model cáp encoder, có phanh hay không.</strong> Cột &quot;có phanh&quot; đặc biệt
+hữu ích: trục có phanh cần thêm mạch nguồn phanh và lõi phanh trong cáp (Chương 10, mục 10.8),
+nên nhìn một cột là biết trục nào phải vẽ thêm mạch đó. Bảng này là bảng tổng hợp — nguồn
+thông tin vẫn là sơ đồ và datasheet, và vẫn phải khớp với BOM (mục 27.5) khi có thay đổi.</p>
+</blockquote>
 <h2 id="275-nguyên-tc-đi-chiu-chéo-100">27.5. Nguyên tắc đối chiếu chéo 100%</h2>
 <p>Ba bảng ở chương này, cộng với BOM (Chương 26) và mọi sơ đồ (Phần III), phải <strong>khớp tuyệt đối</strong>
 với nhau ở mọi điểm giao nhau: mỗi thiết bị trên sơ đồ → có trong BOM; mỗi cọc terminal trên sơ
@@ -7027,6 +7109,11 @@ mềm CAD điện có thể thay đổi định dạng file qua các phiên bả
 <td>Bản vẽ trong hồ sơ không khớp với máy thật khi bảo trì nhiều năm sau</td>
 <td>Chưa từng cập nhật as-built sau khi lắp đặt/sửa chữa qua nhiều lần</td>
 <td>Đưa việc cập nhật as-built vào quy trình bàn giao chính thức (Chương 29), không để tuỳ chọn</td>
+</tr>
+<tr>
+<td>Mục lục bộ bản vẽ ghi trang nào cũng lệch một trang so với nội dung thật, dù từng trang đều đúng</td>
+<td>Mục lục tự sinh trước, sau đó chèn/xoá trang nhưng không chạy lại lệnh cập nhật báo cáo của CAD</td>
+<td>Cập nhật mục lục và các báo cáo tự sinh ngay trước khi xuất PDF phát hành; mở trang đầu, trang giữa, trang cuối đối chiếu với mục lục (Chương 3, mục 3.4)</td>
 </tr>
 </tbody></table></div>
 <hr>
@@ -7388,6 +7475,8 @@ nhiều so với chỉ dựa vào một lớp duy nhất.</p>
 <li><input disabled="" type="checkbox"> Bộ bản vẽ có đầy đủ các trang theo danh mục E-002 chưa (Chương 3)?</li>
 <li><input disabled="" type="checkbox"> Mọi trang đều có khung tên đầy đủ: số bản vẽ, revision, ngày, người thiết kế/kiểm tra/phê
 duyệt (Chương 3, Chương 28)?</li>
+<li><input disabled="" type="checkbox"> Khung tên có <strong>trang x / tổng N</strong> đúng, và <strong>mục lục đã cập nhật lại sau lần chỉnh cuối</strong>
+(mở ngẫu nhiên 3 trang — đầu, giữa, cuối — đối chiếu tên trang với mục lục; Chương 3, mục 3.4)?</li>
 <li><input disabled="" type="checkbox"> Ký hiệu/màu dây/mã hiệu dùng nhất quán theo đúng trang E-100 đã chốt (Chương 5, 22, 23)?
 Trang E-100 có ghi rõ <strong>tên và phiên bản</strong> hệ mã chữ đang dùng (ví dụ &quot;họ IEC 60750&quot; hay
 &quot;IEC 81346-2:2019&quot; — Chương 23, mục 23.3, 23.9)?</li>
@@ -7447,6 +7536,9 @@ model/hãng đầy đủ để đặt hàng đúng, không chỉ đúng chức n
 <li><input disabled="" type="checkbox"> I/O List (E-903) khớp đúng 100% với sơ đồ I/O <strong>và</strong> chương trình PLC thật (không chỉ
 khớp với sơ đồ — Chương 19, 27)?</li>
 <li><input disabled="" type="checkbox"> Cable List (E-904) đã ghi đủ chiều dài, loại cáp, đầu nối cho mọi đoạn cáp?</li>
+<li><input disabled="" type="checkbox"> Mọi kênh I/O của module đều có dòng trong bảng — kể cả kênh <strong>dự phòng</strong> — và địa chỉ
+không nhảy cóc không lý do (Chương 19, mục 19.5)? Trục có phanh đã có mạch nguồn phanh và
+lõi phanh trong cáp (Chương 10, mục 10.8)?</li>
 </ul>
 <h2 id="306-nhóm-e-checklist-thc-t-lp-ráp">30.6. Nhóm E — Checklist thực tế &amp; lắp ráp</h2>
 <ul>
